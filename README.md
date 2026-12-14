@@ -6,7 +6,7 @@ Demo: https://digitalsloth.github.io/nom-ui-vue/
 
 Shared [shadcn-vue](https://www.shadcn-vue.com/) component library for NoM apps — Vue 3 (Composition API) + Tailwind CSS 4.
 
-This package is **distributed as source** (`.vue` / `.ts`). Your app's bundler compiles it, so a Vue-aware build setup (Vite + `@vitejs/plugin-vue`) and Tailwind CSS 4 are required. There is no pre-built `dist`.
+The package ships **compiled ES modules with type declarations** in `dist/`, one module per component so your bundler drops the ones you don't import. It also ships the original `src/`: Tailwind scans it for the classes the components use, and the source maps point back at it. Your app needs Tailwind CSS 4; it needs no bundler config for this package.
 
 ## Install
 
@@ -38,7 +38,9 @@ Two lines in your app's main Tailwind CSS entry:
 > The `@source` path is relative to the CSS file. Adjust the `../` depth if your
 > entry CSS lives somewhere other than `src/`.
 
-That's all the build config needed — Tailwind 4's Vite plugin handles the rest. No `tailwind.config.js` is required.
+That's all the build config needed — Tailwind 4's Vite plugin handles the rest. No `tailwind.config.js` is required, and Vite needs no `optimizeDeps` entries for this package.
+
+Styling stays in your app's hands: the theme is CSS variables in `style.css` (override them after the import), and every component merges its `class` prop over its defaults with `cn()`.
 
 The theme registers the brand fonts (Space Grotesk for UI, JetBrains Mono for data) as
 `--font-sans` / `--font-mono` and self-hosts them via `@fontsource` — no external requests,
@@ -141,7 +143,7 @@ npm install
 npm run dev
 ```
 
-This starts a Vite dev server with a page showcasing every component. `npm run build` produces the distributable library output.
+This starts a Vite dev server with a page showcasing every component. `npm run build` compiles the library into `dist/` (`vite build` for the modules, then `vue-tsc -p tsconfig.build.json` for the type declarations). `npm publish` runs the build first through `prepublishOnly`.
 
 ### Adding components
 
