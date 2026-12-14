@@ -45,7 +45,7 @@ import {
   EmptyState,
   JsonView,
   StatTile,
-} from 'nom-ui'
+} from 'nom-ui-vue'
 import { FileTextIcon, ChevronRightIcon } from '@lucide/vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'

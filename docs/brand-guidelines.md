@@ -1,6 +1,6 @@
 # Brand & usage guidelines
 
-For teams building **wallets, bridges, explorers and dApps** on top of `nom-ui`. It covers
+For teams building **wallets, bridges, explorers and dApps** on top of `nom-ui-vue`. It covers
 the brand styling your app should follow and how to get the most out of the components so
 every NoM surface feels like one product.
 
@@ -94,7 +94,7 @@ Rules:
 Tokens are defined for both themes; build with tokens and dark mode is automatic.
 
 ```ts
-import { useTheme } from 'nom-ui'
+import { useTheme } from 'nom-ui-vue'
 
 const { theme, mode, setTheme, toggleTheme, initTheme } = useTheme()
 
@@ -244,7 +244,7 @@ spend your boldness there and keep the rest disciplined.
 
 ## 10. Theming
 
-An app restyles nom-ui by setting CSS variables after `nom-ui/style.css`, never by editing components. The semantic tokens in §1 recolour everything. The hooks below cover the values those tokens can't reach. Each default keeps the stock nom-ui look, so an app that sets nothing sees no change.
+An app restyles nom-ui-vue by setting CSS variables after `nom-ui-vue/style.css`, never by editing components. The semantic tokens in §1 recolour everything. The hooks below cover the values those tokens can't reach. Each default keeps the stock nom-ui-vue look, so an app that sets nothing sees no change.
 
 | Hook | Default | Read by |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ An app restyles nom-ui by setting CSS variables after `nom-ui/style.css`, never 
 Set the colour hooks in both `:root` and `.dark`. The shape and type hooks need `:root` only.
 
 ```css
-@import "nom-ui/style.css";
+@import "nom-ui-vue/style.css";
 
 :root {
   --link: #08786e;

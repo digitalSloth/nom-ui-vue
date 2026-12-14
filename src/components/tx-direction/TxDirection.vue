@@ -2,7 +2,7 @@
 import type {HTMLAttributes} from "vue"
 import {computed} from "vue"
 import {ArrowDownLeftIcon, ArrowRightIcon, ArrowUpRightIcon} from "@lucide/vue"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import type {BadgeVariants} from "../badge"
 import {Badge} from "../badge"
 

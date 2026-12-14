@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {HTMLAttributes} from "vue"
 import {ChevronLeftIcon, ChevronRightIcon} from "@lucide/vue"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import {Button} from "../button"
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "../select"
 

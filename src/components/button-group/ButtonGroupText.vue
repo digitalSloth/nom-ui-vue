@@ -3,7 +3,7 @@ import type { PrimitiveProps } from "reka-ui"
 import type { HTMLAttributes } from "vue"
 import type { ButtonGroupVariants } from "."
 import { Primitive } from "reka-ui"
-import { cn } from 'nom-ui/lib/utils'
+import { cn } from 'nom-ui-vue/lib/utils'
 
 interface Props extends PrimitiveProps {
   class?: HTMLAttributes["class"]

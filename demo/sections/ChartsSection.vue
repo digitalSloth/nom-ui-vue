@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AreaChart, BarChart, DonutChart, Meter, Sparkline, SplitBar, WorldMap } from 'nom-ui'
+import { AreaChart, BarChart, DonutChart, Meter, Sparkline, SplitBar, WorldMap } from 'nom-ui-vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 

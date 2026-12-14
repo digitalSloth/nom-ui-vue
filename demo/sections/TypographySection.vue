@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Heading, Text, Blockquote, InlineCode, List } from 'nom-ui'
+import { Heading, Text, Blockquote, InlineCode, List } from 'nom-ui-vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 </script>

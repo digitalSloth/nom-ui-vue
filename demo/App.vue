@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import type { ThemeMode } from 'nom-ui'
+import type { ThemeMode } from 'nom-ui-vue'
 import {
   Button,
   Toaster,
@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from 'nom-ui'
+} from 'nom-ui-vue'
 import { MoonIcon, SunIcon, MonitorIcon, GitBranchIcon, CheckIcon } from '@lucide/vue'
 
 import BlockchainSection from './sections/BlockchainSection.vue'
@@ -56,13 +56,13 @@ onMounted(initTheme)
     <header class="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
       <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         <div class="flex items-baseline gap-2">
-          <span class="text-base font-semibold">nom-ui</span>
+          <span class="text-base font-semibold">nom-ui-vue</span>
           <span class="text-sm text-muted-foreground">playground</span>
         </div>
         <div class="flex items-center gap-2">
           <Button
             as="a"
-            href="https://github.com/digitalSloth/nom-ui"
+            href="https://github.com/digitalSloth/nom-ui-vue"
             target="_blank"
             variant="ghost"
             size="icon"

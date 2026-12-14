@@ -1,4 +1,4 @@
-# nom-ui — design & domain review
+# nom-ui-vue — design & domain review
 
 A design-lead review of the component library through the lens of its actual use:
 **blockchain applications — wallets, bridges, explorers.** Findings are tagged by how
@@ -17,7 +17,7 @@ Legend:
 
 A blockchain UI kit has one job a generic kit doesn't: **the data is the hero.**
 Balances, amounts, fees, gas, block heights, addresses and hashes are the content users
-came for, and they are numeric or alphanumeric. Today `nom-ui` is a faithful, well-built
+came for, and they are numeric or alphanumeric. Today `nom-ui-vue` is a faithful, well-built
 shadcn-vue port that treats that data as ordinary prose. Closing that gap is both the
 functional fix and the identity opportunity. Almost every item below follows from
 *"make data a first-class typographic citizen."*

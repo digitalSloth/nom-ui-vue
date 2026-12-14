@@ -2,7 +2,7 @@
 import type {HTMLAttributes} from "vue"
 import {useClipboard} from "@vueuse/core"
 import {CheckIcon, CopyIcon} from "@lucide/vue"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import type {ButtonVariants} from "../button"
 import {Button} from "../button"
 

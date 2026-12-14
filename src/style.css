@@ -77,7 +77,7 @@
     --zenon-black: #151515;
 
     /* Theme hooks — an app sets these to restyle components without
-       changing them. Defaults keep the stock nom-ui look. */
+       changing them. Defaults keep the stock nom-ui-vue look. */
     --on-plasma: var(--primary-foreground);
     --link: var(--info);
     --highlight: var(--zenon-pink);

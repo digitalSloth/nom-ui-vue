@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from "vue"
-import { cn } from "nom-ui/lib/utils"
+import { cn } from "nom-ui-vue/lib/utils"
 import { chartColor } from "./utils"
 
 const props = withDefaults(

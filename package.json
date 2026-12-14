@@ -1,5 +1,5 @@
 {
-  "name": "nom-ui",
+  "name": "nom-ui-vue",
   "version": "1.0.0",
   "type": "module",
   "description": "Shared shadcn-vue component library for NoM apps (Vue 3 + Tailwind CSS 4)",
@@ -15,11 +15,11 @@
   "author": "digitalSloth (https://github.com/digitalSloth)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/digitalSloth/nom-ui.git"
+    "url": "git+https://github.com/digitalSloth/nom-ui-vue.git"
   },
-  "homepage": "https://github.com/digitalSloth/nom-ui#readme",
+  "homepage": "https://github.com/digitalSloth/nom-ui-vue#readme",
   "bugs": {
-    "url": "https://github.com/digitalSloth/nom-ui/issues"
+    "url": "https://github.com/digitalSloth/nom-ui-vue/issues"
   },
   "sideEffects": [
     "**/*.css"

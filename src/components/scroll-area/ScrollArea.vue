@@ -8,7 +8,7 @@ import {
   ScrollAreaRoot,
   ScrollAreaViewport,
 } from "reka-ui"
-import { cn } from 'nom-ui/lib/utils'
+import { cn } from 'nom-ui-vue/lib/utils'
 import { useScrollFade } from '../../composables/useScrollFade'
 import ScrollBar from "./ScrollBar.vue"
 

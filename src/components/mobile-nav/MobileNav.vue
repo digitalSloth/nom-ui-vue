@@ -2,7 +2,7 @@
 import type {Component, HTMLAttributes} from "vue"
 import {ref} from "vue"
 import {MenuIcon} from "@lucide/vue"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import {Button} from "../button"
 import {Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger} from "../sheet"
 import type {MobileNavItem} from "./index"

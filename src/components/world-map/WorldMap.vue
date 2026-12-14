@@ -3,7 +3,7 @@ import { computed, type HTMLAttributes } from "vue"
 import { VisSingleContainer, VisTooltip, VisTopoJSONMap } from "@unovis/vue"
 import { TopoJSONMap } from "@unovis/ts"
 import { WorldMapTopoJSON } from "@unovis/ts/maps"
-import { cn } from "nom-ui/lib/utils"
+import { cn } from "nom-ui-vue/lib/utils"
 import { chartColor, tooltipHtml } from "../chart/utils"
 import type { WorldMapPoint } from "./index"
 

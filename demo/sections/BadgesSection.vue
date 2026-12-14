@@ -5,7 +5,7 @@ import {
   AlertTitle,
   AlertDescription,
   Separator,
-} from 'nom-ui'
+} from 'nom-ui-vue'
 import { InfoIcon, CircleAlertIcon, TerminalIcon } from '@lucide/vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'

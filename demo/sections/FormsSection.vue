@@ -23,7 +23,7 @@ import {
   InputGroupButton,
   FileDropzone,
   SearchInput,
-} from 'nom-ui'
+} from 'nom-ui-vue'
 import { SearchIcon, MailIcon, CopyIcon } from '@lucide/vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
