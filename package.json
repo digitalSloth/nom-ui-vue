@@ -1,6 +1,6 @@
 {
   "name": "nom-ui-vue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Shared shadcn-vue component library for NoM apps (Vue 3 + Tailwind CSS 4)",
   "keywords": [
