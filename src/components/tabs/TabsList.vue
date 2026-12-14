@@ -49,6 +49,9 @@ const updateIndicator = () => {
 }
 
 // --- underline variant: horizontal scroll + edge fade when tabs overflow ---
+// The list's 1px line is an inset shadow rather than a border: the list
+// clips overflow, so a tab line pulled onto a border would be cut off. Each
+// trigger's own 1px line paints over the shadow.
 // `maskStyle` is {} until the row actually overflows, so it's a no-op for the
 // non-scrolling `default` variant.
 const { maskStyle, update: updateEdges } = useScrollFade(() => tabsContext?.tabsList.value)
@@ -113,7 +116,7 @@ onUnmounted(() => {
       :class="
         cn(
           variant === 'underline'
-            ? 'flex w-full items-stretch justify-stretch border-b text-muted-foreground overflow-x-auto overflow-y-hidden touch-pan-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
+            ? 'flex w-full items-stretch justify-stretch shadow-[inset_0_-1px_0_var(--border)] text-muted-foreground overflow-x-auto overflow-y-hidden touch-pan-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
             : 'inline-flex items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground relative',
           props.class
         )
