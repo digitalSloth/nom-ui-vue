@@ -86,7 +86,7 @@ const areaY = computed(() =>
 )
 const dotY = computed(() => (stackedFill.value ? tops.value : values.value))
 // The scatter reads the container's rows, so only the last row gets a size.
-const endSize = (d: ChartRow) => (toRaw(d) === toRaw(view.value.data.at(-1)) ? 7 : 0)
+const endSize = (d: ChartRow) => (toRaw(d) === toRaw(view.value.data[view.value.data.length - 1]) ? 7 : 0)
 const xTickValues = computed(() => evenTicks(props.data.length, props.xTicks))
 const xTick = (i: number) =>
   Number.isInteger(i) && props.data[i]
