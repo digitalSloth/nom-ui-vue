@@ -1,6 +1,6 @@
 # nom-ui-vue
 
-Demo: https://digitalsloth.github.io/nom-ui/
+Demo: https://digitalsloth.github.io/nom-ui-vue/
 
 ---
 

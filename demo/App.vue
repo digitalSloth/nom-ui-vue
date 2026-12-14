@@ -62,7 +62,7 @@ onMounted(initTheme)
         <div class="flex items-center gap-2">
           <Button
             as="a"
-            href="https://github.com/digitalSloth/nom-ui"
+            href="https://github.com/digitalSloth/nom-ui-vue"
             target="_blank"
             variant="ghost"
             size="icon"
