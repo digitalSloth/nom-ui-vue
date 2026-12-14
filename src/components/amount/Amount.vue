@@ -47,10 +47,13 @@ const parts = computed(() => {
     return {significant: formatNumber(n, {compact: true, locale: props.locale}), zeros: ""}
   }
 
+  // format() takes a numeric string at runtime and keeps its full
+  // precision. The ES2020 lib types only allow number | bigint, so the
+  // cast keeps consumers on that lib compiling.
   const formatted = new Intl.NumberFormat(props.locale, {
     minimumFractionDigits: props.decimals,
     maximumFractionDigits: props.decimals,
-  }).format(typeof props.value === "string" ? (props.value as Intl.StringNumericLiteral) : n)
+  }).format(typeof props.value === "string" ? (props.value as unknown as number) : n)
 
   if (mode.value === "plain" || !formatted.includes(".")) {
     return {significant: formatted, zeros: ""}
