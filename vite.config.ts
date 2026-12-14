@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [vue(), tailwindcss()],
   resolve: {
     alias: {
-      'nom-ui': resolve(__dirname, './src'),
+      'nom-ui-vue': resolve(__dirname, './src'),
     },
   },
   build: {

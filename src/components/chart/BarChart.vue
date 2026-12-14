@@ -10,7 +10,7 @@ import {
   VisTooltip,
   VisXYContainer,
 } from "@unovis/vue"
-import { cn } from "nom-ui/lib/utils"
+import { cn } from "nom-ui-vue/lib/utils"
 import { EmptyState } from "../empty-state"
 import ChartLegend from "./ChartLegend.vue"
 import type { ChartRow, ChartSeries } from "./index"

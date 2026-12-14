@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {HTMLAttributes} from "vue"
 import {computed} from "vue"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import {formatNumber} from "./index.ts"
 
 const props = withDefaults(defineProps<{

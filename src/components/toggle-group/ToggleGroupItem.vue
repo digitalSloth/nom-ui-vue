@@ -5,7 +5,7 @@ import type { HTMLAttributes } from "vue"
 import { reactiveOmit } from "@vueuse/core"
 import { ToggleGroupItem, useForwardProps } from "reka-ui"
 import { inject } from "vue"
-import { cn } from 'nom-ui/lib/utils'
+import { cn } from 'nom-ui-vue/lib/utils'
 import { toggleVariants } from '../toggle'
 
 type ToggleGroupVariants = VariantProps<typeof toggleVariants> & {

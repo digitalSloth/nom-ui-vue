@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "vue"
 import type { ToggleVariants } from "."
 import { reactiveOmit } from "@vueuse/core"
 import { Toggle, useForwardPropsEmits } from "reka-ui"
-import { cn } from 'nom-ui/lib/utils'
+import { cn } from 'nom-ui-vue/lib/utils'
 import { toggleVariants } from "."
 
 const props = withDefaults(defineProps<ToggleProps & {

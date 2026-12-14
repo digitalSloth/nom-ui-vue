@@ -8,7 +8,7 @@ import {
   RadioGroupItem,
   useForwardProps,
 } from "reka-ui"
-import { cn } from 'nom-ui/lib/utils'
+import { cn } from 'nom-ui-vue/lib/utils'
 
 const props = defineProps<RadioGroupItemProps & { class?: HTMLAttributes["class"] }>()
 

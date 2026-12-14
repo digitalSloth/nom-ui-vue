@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {HTMLAttributes} from "vue"
 import {computed, ref} from "vue"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import {CopyButton} from "../copy-button"
 import {Button} from "../button"
 

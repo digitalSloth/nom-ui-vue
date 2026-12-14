@@ -6,7 +6,7 @@ import {
   NavigationMenuRoot,
   useForwardPropsEmits,
 } from "reka-ui"
-import { cn } from 'nom-ui/lib/utils'
+import { cn } from 'nom-ui-vue/lib/utils'
 import NavigationMenuViewport from "./NavigationMenuViewport.vue"
 
 const props = withDefaults(defineProps<NavigationMenuRootProps & {

@@ -23,7 +23,7 @@ import {
   Stepper,
   HexView,
   DescriptionItem,
-} from 'nom-ui'
+} from 'nom-ui-vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 

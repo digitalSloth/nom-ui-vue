@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, useToast } from 'nom-ui'
+import { Button, useToast } from 'nom-ui-vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 

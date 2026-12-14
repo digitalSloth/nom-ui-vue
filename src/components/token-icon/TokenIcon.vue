@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type {Component, HTMLAttributes} from "vue"
 import {computed} from "vue"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import {Avatar, AvatarFallback, AvatarImage} from "../avatar"
 import ZnnLogo from "./logos/ZnnLogo.vue"
 import QsrLogo from "./logos/QsrLogo.vue"

@@ -1,4 +1,4 @@
-# nom-ui
+# nom-ui-vue
 
 Demo: https://digitalsloth.github.io/nom-ui/
 
@@ -11,7 +11,7 @@ This package is **distributed as source** (`.vue` / `.ts`). Your app's bundler c
 ## Install
 
 ```bash
-npm install nom-ui
+npm install nom-ui-vue
 ```
 
 `vue` (`^3.4.0`) is a peer dependency — your app provides it. The component runtime deps (`reka-ui`, `@lucide/vue`, `vue-sonner`, `@vueuse/core`, `@tanstack/vue-table`, `class-variance-authority`, `clsx`, `tailwind-merge`) and the bundled fonts (`@fontsource-variable/space-grotesk`, `@fontsource-variable/jetbrains-mono`) are pulled in automatically.
@@ -28,11 +28,11 @@ Two lines in your app's main Tailwind CSS entry:
 @import "tailwindcss";
 
 /* 1. Theme variables + base styles (colors, radius, sonner styles) */
-@import "nom-ui/style.css";
+@import "nom-ui-vue/style.css";
 
 /* 2. Let Tailwind scan the library source so the utility classes
       the components use are generated into your build. */
-@source "../node_modules/nom-ui/src";
+@source "../node_modules/nom-ui-vue/src";
 ```
 
 > The `@source` path is relative to the CSS file. Adjust the `../` depth if your
@@ -50,8 +50,8 @@ Import components and composables from the package root:
 
 ```vue
 <script setup lang="ts">
-import { Button, Card, CardHeader, CardTitle, CardContent, Input } from 'nom-ui'
-import { useTheme, useToast } from 'nom-ui'
+import { Button, Card, CardHeader, CardTitle, CardContent, Input } from 'nom-ui-vue'
+import { useTheme, useToast } from 'nom-ui-vue'
 
 const { toggleTheme } = useTheme()
 const { toast } = useToast()
@@ -76,7 +76,7 @@ The sonner toaster is exported as `Toaster`. Mount it **once** near your app roo
 
 ```vue
 <script setup lang="ts">
-import { Toaster, useToast } from 'nom-ui'
+import { Toaster, useToast } from 'nom-ui-vue'
 
 const { show } = useToast()
 </script>
@@ -94,7 +94,7 @@ Domain components for wallets, bridges and explorers — don't hand-roll these:
 
 ```vue
 <script setup lang="ts">
-import { Address, Amount, TxStatus, TxDirection, TokenIcon } from 'nom-ui'
+import { Address, Amount, TxStatus, TxDirection, TokenIcon } from 'nom-ui-vue'
 </script>
 
 <template>
@@ -117,11 +117,11 @@ when to use each.
 
 | Subpath | Contents |
 | --- | --- |
-| `nom-ui` | All components + composables + `cn` (the barrel; use this for normal imports) |
-| `nom-ui/components` | Components only |
-| `nom-ui/composables` | `useTheme`, `useToast`, `useScrollFade` |
-| `nom-ui/lib/utils` | `cn` class-merge helper |
-| `nom-ui/style.css` | Theme variables + base styles (import once, see Setup) |
+| `nom-ui-vue` | All components + composables + `cn` (the barrel; use this for normal imports) |
+| `nom-ui-vue/components` | Components only |
+| `nom-ui-vue/composables` | `useTheme`, `useToast`, `useScrollFade` |
+| `nom-ui-vue/lib/utils` | `cn` class-merge helper |
+| `nom-ui-vue/style.css` | Theme variables + base styles (import once, see Setup) |
 
 **Components:** accordion, address, alert, amount, avatar, badge, breadcrumb, button,
 button-group, card, chart, checkbox, collapsible, copy-button, cursor-pagination, dialog, drawer, dropdown-menu,
@@ -134,7 +134,7 @@ toggle-group, token-icon, tooltip, tx-direction, tx-status, typography, world-ma
 
 ## Development
 
-A live playground lives in `demo/`. It imports the library exactly as a downstream app does (`from 'nom-ui'`), so you can edit any component in `src/` and see it hot-reload — no need to link the package into a consuming app.
+A live playground lives in `demo/`. It imports the library exactly as a downstream app does (`from 'nom-ui-vue'`), so you can edit any component in `src/` and see it hot-reload — no need to link the package into a consuming app.
 
 ```bash
 npm install
@@ -151,7 +151,7 @@ Use the **shadcn-vue** CLI — not `shadcn` (that's the React CLI and will rejec
 npx shadcn-vue@latest add <name>
 ```
 
-Components land in `src/components/<name>/` (resolved via the `nom-ui/*` → `./src/*` alias in `tsconfig.json`). After adding one, export it from the barrel so it's importable from `nom-ui`:
+Components land in `src/components/<name>/` (resolved via the `nom-ui-vue/*` → `./src/*` alias in `tsconfig.json`). After adding one, export it from the barrel so it's importable from `nom-ui-vue`:
 
 ```ts
 // src/components/index.ts

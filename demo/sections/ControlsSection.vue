@@ -13,7 +13,7 @@ import {
   CollapsibleTrigger,
   CollapsibleContent,
   ScrollArea,
-} from 'nom-ui'
+} from 'nom-ui-vue'
 import {
   BoldIcon,
   ItalicIcon,

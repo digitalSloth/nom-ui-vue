@@ -39,7 +39,7 @@ import {
   DrawerDescription,
   DrawerFooter,
   DrawerClose,
-} from 'nom-ui'
+} from 'nom-ui-vue'
 import { SettingsIcon, UserIcon, LogOutIcon, CreditCardIcon } from '@lucide/vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'

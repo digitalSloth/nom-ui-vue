@@ -2,7 +2,7 @@
 import type {Component, HTMLAttributes} from "vue"
 import {computed} from "vue"
 import {useMediaQuery} from "@vueuse/core"
-import {cn} from "nom-ui/lib/utils"
+import {cn} from "nom-ui-vue/lib/utils"
 import {Tooltip, TooltipContent, TooltipProvider, TooltipTrigger} from "../tooltip"
 import {CopyButton} from "../copy-button"
 

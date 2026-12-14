@@ -6,7 +6,7 @@ import type { toggleVariants } from '../toggle'
 import { reactiveOmit } from "@vueuse/core"
 import { ToggleGroupRoot, useForwardPropsEmits } from "reka-ui"
 import { provide } from "vue"
-import { cn } from 'nom-ui/lib/utils'
+import { cn } from 'nom-ui-vue/lib/utils'
 
 type ToggleGroupVariants = VariantProps<typeof toggleVariants>
 
