@@ -27,4 +27,7 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package.json version $version"
             exit 1
           fi
+      - run: npm ci
+      # prepublishOnly runs `npm run build`, so the published dist/ is
+      # compiled from this tag.
       - run: npm publish
