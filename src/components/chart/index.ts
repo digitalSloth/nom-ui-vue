@@ -1,8 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
-export { default as AreaChart } from "./AreaChart.vue"
-export { default as BarChart } from "./BarChart.vue"
-export { default as DonutChart } from "./DonutChart.vue"
 export { default as Sparkline } from "./Sparkline.vue"
 export { default as Meter } from "./Meter.vue"
 export { default as SplitBar } from "./SplitBar.vue"
