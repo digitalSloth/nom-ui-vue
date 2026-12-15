@@ -56,6 +56,10 @@
     "./lib/utils": {
       "types": "./dist/lib/utils.d.ts",
       "import": "./dist/lib/utils.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
     }
   },
   "dependencies": {
@@ -63,8 +67,6 @@
     "@fontsource-variable/space-grotesk": "^5.2.10",
     "@lucide/vue": "^1.20.0",
     "@tanstack/vue-table": "^8.21.3",
-    "@unovis/ts": "^1.7.1",
-    "@unovis/vue": "^1.7.1",
     "@vueuse/core": "^14.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -75,16 +77,28 @@
     "vue-sonner": "^2.0.9"
   },
   "peerDependencies": {
+    "@unovis/ts": "^1.7.1",
+    "@unovis/vue": "^1.7.1",
     "tailwindcss": "^4.0.0",
     "vue": "^3.4.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
+    "@unovis/ts": "^1.7.1",
+    "@unovis/vue": "^1.7.1",
     "@vitejs/plugin-vue": "^6.0.7",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.6.0",
     "vite": "^8.0.16",
     "vue": "^3.5.0",
     "vue-tsc": "^3.4.1"
+  },
+  "peerDependenciesMeta": {
+    "@unovis/ts": {
+      "optional": true
+    },
+    "@unovis/vue": {
+      "optional": true
+    }
   }
 }

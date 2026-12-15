@@ -7,8 +7,8 @@ import {resolve} from 'path'
 const pkg = JSON.parse(readFileSync(resolve(__dirname, 'package.json'), 'utf8'))
 
 // Dependencies and peers stay as imports in the output, so an app keeps a
-// single copy of Vue, reka-ui and the rest. Subpaths such as
-// `@unovis/ts/maps` count as their package.
+// single copy of Vue, reka-ui and the rest. A package's subpath imports
+// count as that package.
 const externals: string[] = [
   ...Object.keys(pkg.dependencies ?? {}),
   ...Object.keys(pkg.peerDependencies ?? {}),
@@ -29,6 +29,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: resolve(__dirname, 'src/index.ts'),
+        charts: resolve(__dirname, 'src/charts.ts'),
         'components/index': resolve(__dirname, 'src/components/index.ts'),
         'composables/index': resolve(__dirname, 'src/composables/index.ts'),
         'lib/utils': resolve(__dirname, 'src/lib/utils.ts'),

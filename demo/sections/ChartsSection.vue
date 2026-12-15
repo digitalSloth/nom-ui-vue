@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { AreaChart, BarChart, DonutChart, Meter, Sparkline, SplitBar, WorldMap } from 'nom-ui-vue'
+import { Meter, Sparkline, SplitBar } from 'nom-ui-vue'
+import { AreaChart, BarChart, DonutChart } from 'nom-ui-vue/charts'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 
@@ -65,16 +66,6 @@ const poolSeries = [
 const netDays = days(14).map((day, i) => ({ day, net: wave(i, 0, 300, 0) }))
 const signedFormat = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toLocaleString('en-US')}`
 const flowIndex = (value: string) => (value.startsWith('R&D') ? value : shortDay(value))
-
-const points = [
-  { latitude: 51.5, longitude: -0.12, label: 'London' },
-  { latitude: 40.7, longitude: -74, label: 'New York' },
-  { latitude: 35.7, longitude: 139.7, label: 'Tokyo' },
-  { latitude: -33.9, longitude: 151.2, label: 'Sydney' },
-  { latitude: -23.5, longitude: -46.6, label: 'Sao Paulo' },
-  { latitude: -1.3, longitude: 36.8, label: 'R&D <Lab>' },
-]
-const densityPoints = points.map((p, i) => ({ ...p, count: [40, 31, 23, 15, 7, 1][i] }))
 </script>
 
 <template>
@@ -188,14 +179,6 @@ const densityPoints = points.map((p, i) => ({ ...p, count: [40, 31, 23, 15, 7, 1
           { label: 'Treasury', value: 80 },
         ]"
       />
-    </Example>
-
-    <Example label="WorldMap">
-      <WorldMap :points="points" />
-    </Example>
-
-    <Example label="WorldMap density">
-      <WorldMap :points="densityPoints" />
     </Example>
 
     <Example label="Sparkline">

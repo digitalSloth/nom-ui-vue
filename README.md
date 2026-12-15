@@ -123,16 +123,31 @@ when to use each.
 | `nom-ui-vue/components` | Components only |
 | `nom-ui-vue/composables` | `useTheme`, `useToast`, `useScrollFade` |
 | `nom-ui-vue/lib/utils` | `cn` class-merge helper |
+| `nom-ui-vue/charts` | `AreaChart`, `BarChart`, `DonutChart` (opt-in, see [Charts](#charts)) |
 | `nom-ui-vue/style.css` | Theme variables + base styles (import once, see Setup) |
 
 **Components:** accordion, address, alert, amount, avatar, badge, breadcrumb, button,
-button-group, card, chart, checkbox, collapsible, copy-button, cursor-pagination, dialog, drawer, dropdown-menu,
+button-group, card, chart (`Sparkline`, `Meter`, `SplitBar`), checkbox, collapsible, copy-button, cursor-pagination, dialog, drawer, dropdown-menu,
 field, input, input-group, item, json-view, label, mobile-nav, navigation-menu,
 pagination, popover, progress, radio-group, scroll-area, search-input, select, separator,
 sheet, skeleton, sonner, spinner, stat-tile, switch, table, tabs, textarea, toggle,
-toggle-group, token-icon, tooltip, tx-direction, tx-status, typography, world-map.
+toggle-group, token-icon, tooltip, tx-direction, tx-status, typography.
 
 > The sonner toaster component is exported as `Toaster` (see [Toasts](#toasts)).
+
+### Charts
+
+`AreaChart`, `BarChart` and `DonutChart` draw with [unovis](https://unovis.dev), which brings a large dependency tree. They live in their own entry so apps that don't draw these charts don't install it. To use them, install unovis next to the package and import from `nom-ui-vue/charts`:
+
+```bash
+npm install @unovis/ts @unovis/vue
+```
+
+```ts
+import { AreaChart, BarChart, DonutChart } from 'nom-ui-vue/charts'
+```
+
+`Sparkline`, `Meter` and `SplitBar` are plain SVG and CSS, so they come from the main `nom-ui-vue` entry and need no extra install.
 
 ## Development
 

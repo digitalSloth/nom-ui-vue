@@ -274,8 +274,7 @@
   }
 }
 
-[data-slot="chart"],
-[data-slot="world-map"] {
+[data-slot="chart"] {
   --vis-font-family: var(--font-mono);
   --vis-axis-tick-label-font-size: 10.5px;
   --vis-axis-tick-label-color: var(--muted-foreground);
@@ -307,11 +306,4 @@
   --vis-donut-background-color: var(--muted);
   --vis-donut-segment-stroke-color: var(--card);
   --vis-donut-segment-stroke-width: 2px;
-  --vis-map-feature-color: var(--map-land, var(--muted));
-  --vis-map-boundary-color: var(--map-boundary, var(--border));
-  --vis-map-point-default-stroke-color: var(--card);
-}
-
-[data-slot="world-map"] svg * {
-  transition: none;
 }
