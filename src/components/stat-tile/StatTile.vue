@@ -18,7 +18,9 @@ const props = defineProps<{
       <div class="mt-1 font-mono text-2xl font-semibold tabular-nums">
         <slot>{{ value ?? "—" }}</slot>
       </div>
-      <p v-if="hint" class="mt-1 text-xs text-muted-foreground">{{ hint }}</p>
+      <p v-if="hint || $slots.hint" class="mt-1 text-xs text-muted-foreground">
+        <slot name="hint">{{ hint }}</slot>
+      </p>
     </CardContent>
   </Card>
 </template>

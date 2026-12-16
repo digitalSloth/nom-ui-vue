@@ -23,6 +23,7 @@ import {
   Stepper,
   HexView,
   DescriptionItem,
+  type StepItem,
 } from 'nom-ui-vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
@@ -52,6 +53,11 @@ const deploySteps = [
   { id: 'chunk-2', title: 'Chunk 3 of 3', state: 'waiting' },
   { id: 'finalize', title: 'Finalize', description: 'Rejected by the wallet', state: 'failed' },
 ] as const
+const bridgeSteps: StepItem[] = [
+  { id: 'send', title: 'Send on Zenon', description: 'Confirmed in momentum 9,876,543', state: 'done', href: 'https://zenonhub.io' },
+  { id: 'relay', title: 'Relay to Ethereum', description: 'The bridge is paused by its administrator', state: 'paused' },
+  { id: 'redeem', title: 'Redeem', state: 'waiting' },
+]
 const sampleHex = '0x' + 'a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a'.repeat(5)
 </script>
 
@@ -200,6 +206,23 @@ const sampleHex = '0x' + 'a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a
       </TooltipProvider>
     </Example>
 
+    <Example label="Tooltip: popover variant, with and without arrow">
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger as-child>
+            <Button variant="outline">Popover surface</Button>
+          </TooltipTrigger>
+          <TooltipContent variant="popover">Plasma lets you send without fees.</TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger as-child>
+            <Button variant="outline">No arrow</Button>
+          </TooltipTrigger>
+          <TooltipContent variant="popover" :arrow="false" :side-offset="6">Plasma lets you send without fees.</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    </Example>
+
     <Example label="Loading states">
       <div class="flex items-center gap-2 text-sm text-muted-foreground">
         <Spinner /> Fetching chain data…
@@ -213,6 +236,10 @@ const sampleHex = '0x' + 'a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a
 
     <Example label="Stepper">
       <Stepper :steps="[...deploySteps]" class="w-full max-w-md" />
+    </Example>
+
+    <Example label="Stepper: paused step and linked titles">
+      <Stepper :steps="bridgeSteps" class="w-full max-w-md" />
     </Example>
 
     <Example label="HexView">

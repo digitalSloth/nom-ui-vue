@@ -27,6 +27,7 @@ import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 
 const speed = ref('standard')
+const months = ref('3')
 const open = ref(false)
 </script>
 
@@ -55,6 +56,12 @@ const open = ref(false)
         <ToggleGroupItem value="left" aria-label="Align left"><AlignLeftIcon /></ToggleGroupItem>
         <ToggleGroupItem value="center" aria-label="Align center"><AlignCenterIcon /></ToggleGroupItem>
         <ToggleGroupItem value="right" aria-label="Align right"><AlignRightIcon /></ToggleGroupItem>
+      </ToggleGroup>
+    </Example>
+
+    <Example label="Toggle group: choice variant (presets in an equal-width grid)">
+      <ToggleGroup v-model="months" type="single" variant="choice" :spacing="2" class="grid w-full max-w-sm grid-cols-4">
+        <ToggleGroupItem v-for="m in [1, 3, 6, 12]" :key="m" :value="String(m)">{{ m }} mo</ToggleGroupItem>
       </ToggleGroup>
     </Example>
 

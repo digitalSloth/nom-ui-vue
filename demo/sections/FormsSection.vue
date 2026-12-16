@@ -108,6 +108,14 @@ function onSearch(value: string) {
       </Field>
     </Example>
 
+    <Example label="FieldError: message prop (a form library's error string)">
+      <Field class="w-full max-w-sm">
+        <FieldLabel for="handle">Handle</FieldLabel>
+        <Input id="handle" placeholder="satoshi" aria-invalid="true" />
+        <FieldError message="That handle is taken." />
+      </Field>
+    </Example>
+
     <Example label="Input group">
       <div class="w-full max-w-sm space-y-3">
         <InputGroup>

@@ -6,7 +6,7 @@ import {
   AlertDescription,
   Separator,
 } from 'nom-ui-vue'
-import { InfoIcon, CircleAlertIcon, TerminalIcon } from '@lucide/vue'
+import { InfoIcon, CircleAlertIcon, TerminalIcon, TriangleAlertIcon } from '@lucide/vue'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 </script>
@@ -65,6 +65,20 @@ import Example from '../components/Example.vue'
           <CircleAlertIcon class="size-4" />
           <AlertTitle>Something went wrong</AlertTitle>
           <AlertDescription>Your session has expired. Please log in again.</AlertDescription>
+        </Alert>
+      </div>
+    </Example>
+
+    <Example label="Alert: warning variant, default and sm size">
+      <div class="w-full max-w-xl space-y-3">
+        <Alert variant="warning">
+          <TriangleAlertIcon class="size-4" />
+          <AlertTitle>Check the address</AlertTitle>
+          <AlertDescription>Transfers to an address on another network cannot be recovered.</AlertDescription>
+        </Alert>
+        <Alert variant="warning" size="sm">
+          <TriangleAlertIcon class="size-4" />
+          <AlertDescription>This cannot be undone.</AlertDescription>
         </Alert>
       </div>
     </Example>

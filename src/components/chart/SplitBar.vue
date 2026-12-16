@@ -13,7 +13,7 @@ const props = defineProps<{
 // Values become shares of the total, so the grow factors sum to 1 and the bar always fills.
 const shown = computed(() => {
   const kept = props.parts
-    .map((p, i) => ({ index: i, value: p.value, color: p.color ?? chartColor(i) }))
+    .map((p, i) => ({ index: i, value: p.value, color: p.color ?? chartColor(i), dim: p.dim }))
     .filter((p) => p.value > 0)
   const total = kept.reduce((sum, p) => sum + p.value, 0)
   return kept.map((p) => ({ ...p, value: p.value / total }))
@@ -29,8 +29,8 @@ const shown = computed(() => {
     <span
       v-for="part in shown"
       :key="part.index"
-      class="rounded-[1px]"
-      :style="{ flex: `${part.value} 1 0%`, background: part.color }"
+      class="rounded-[1px] transition-opacity"
+      :style="{ flex: `${part.value} 1 0%`, background: part.color, opacity: part.dim ? 0.35 : undefined }"
     />
   </div>
 </template>
