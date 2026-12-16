@@ -150,7 +150,7 @@ there's a primitive.**
 | Fee/hash explanations | `Tooltip` | Detail on hover without clutter |
 | Confirmations / sync progress | `Progress` | Bridge transfers, node sync |
 | Feedback after an action | `useToast` + `Toaster` | Mount `<Toaster />` once at root |
-| A step-by-step send or deploy | `Stepper` | Waiting, in progress, done and failed states with one marker family |
+| A step-by-step send or deploy | `Stepper` | Waiting, in progress, paused, done and failed states with one marker family; a step's `href` links its title |
 | Raw bytes or hex | `HexView` | Mono, wrapped, copyable, with a byte count and a collapsed preview |
 | A label and value pair on a detail page | `DescriptionItem` | `text-ledger` label over the value |
 | A file the user supplies | `FileDropzone` | Pick or drop one file, with type and size checks |
@@ -174,13 +174,13 @@ Key props (full set in source):
   logos for `ZNN` and `QSR`** (used automatically by symbol; an explicit `src` overrides).
   The marks are also exported directly as `ZnnLogo` / `QsrLogo`.
 - `Table` — `density="default" | "compact"`
-- `Tabs` — `variant="default" | "underline"` (set on `TabsList` **and** each `TabsTrigger`)
+- `Tabs` — `variant="default" | "underline"` and, for underline, `size="default" | "compact"` (set both on `TabsList` **and** each `TabsTrigger`); `TabsCount` for a figure after a label
 - `AreaChart` — `data`, `index`, `series` (`{ key, label, color? }`), `stacked=false`, `fill=false` (only for counts from zero), `indexFormatter`, `valueFormatter`, `yDomain` (`[min, max]`, fill runs to min), `yTicks=4`, `xTicks` (evenly spaced, first and last included), `endDot=false`
 - `BarChart` — `data`, `index`, `series` (`{ key, label, color? }`), `stacked=false`, `signed=false`, `indexFormatter`, `titleFormatter` (tooltip title, defaults to `indexFormatter`), `valueFormatter`, `yTicks=4`, `xTicks` (evenly spaced, first and last included), `highlight` (row index kept at full opacity, others 0.7)
 - `DonutChart` — `data` (`{ label, value, color? }`), `total`, `unit`, `valueFormatter`
-- `Sparkline` — `values`, `color=chart-1`; size via `class` (default 96×28)
+- `Sparkline` — `values`, `color=chart-1`, `area=true`, `dot=false` (a 5px dot on the last point); size via `class` (default 96×28)
 - `Meter` — `value`, `max=100`, `tone="default" | "success" | "warning" | "destructive"`
-- `SplitBar` — `parts` (`value`, optional `color`)
+- `SplitBar` — `parts` (`value`, optional `color`, optional `dim` to fade a part to 35%)
 
 ---
 

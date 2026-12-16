@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { Meter, Sparkline, SplitBar } from 'nom-ui-vue'
-import { AreaChart, BarChart, DonutChart } from 'nom-ui-vue/charts'
+import { AreaChart, BarChart, DonutChart, escapeHtml } from 'nom-ui-vue/charts'
 import Section from '../components/Section.vue'
 import Example from '../components/Example.vue'
 
@@ -66,6 +67,14 @@ const poolSeries = [
 const netDays = days(14).map((day, i) => ({ day, net: wave(i, 0, 300, 0) }))
 const signedFormat = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toLocaleString('en-US')}`
 const flowIndex = (value: string) => (value.startsWith('R&D') ? value : shortDay(value))
+
+const splitParts = [
+  { key: 'Pillars', value: 52 },
+  { key: 'Sentinels', value: 28 },
+  { key: 'Stakers', value: 20 },
+]
+const activePart = ref<string | null>('Sentinels')
+const unsafeLabel = 'R&D <Lab>'
 </script>
 
 <template>
@@ -194,6 +203,19 @@ const flowIndex = (value: string) => (value.startsWith('R&D') ? value : shortDay
       </div>
     </Example>
 
+    <Example label="Sparkline: dot on the last point, with and without area">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-4">
+          <Sparkline class="h-[30px] w-[110px]" color="var(--chart-4)" :values="spark" dot />
+          <span class="font-mono text-xs tabular-nums">area + dot</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <Sparkline class="h-[18px] w-14" :values="spark" :area="false" dot />
+          <span class="font-mono text-xs tabular-nums">line + dot</span>
+        </div>
+      </div>
+    </Example>
+
     <Example label="Meter">
       <div class="flex flex-col gap-3">
         <div class="flex items-center gap-4">
@@ -233,6 +255,28 @@ const flowIndex = (value: string) => (value.startsWith('R&D') ? value : shortDay
         />
         <SplitBar class="w-48" :parts="[{ value: 0.3 }, { value: 0.2 }]" />
       </div>
+    </Example>
+
+    <Example label="SplitBar: dimmed parts (click a part's label to filter)">
+      <div class="flex flex-col gap-2">
+        <SplitBar class="w-48" :parts="splitParts.map((p) => ({ ...p, dim: activePart !== null && activePart !== p.key }))" />
+        <div class="flex gap-3 text-xs">
+          <button
+            v-for="p in splitParts"
+            :key="p.key"
+            type="button"
+            class="cursor-pointer hover:text-foreground"
+            :class="activePart === p.key ? 'text-foreground' : 'text-muted-foreground'"
+            @click="activePart = activePart === p.key ? null : p.key"
+          >
+            {{ p.key }}
+          </button>
+        </div>
+      </div>
+    </Example>
+
+    <Example label="escapeHtml (nom-ui-vue/charts), for custom unovis tooltip HTML">
+      <code class="font-mono text-xs">escapeHtml({{ JSON.stringify(unsafeLabel) }}) → {{ escapeHtml(unsafeLabel) }}</code>
     </Example>
 
     <Example label="Empty states">

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type {HTMLAttributes} from "vue"
 import {cn} from "nom-ui-vue/lib/utils"
-import {CheckIcon, CircleIcon, XIcon} from "@lucide/vue"
+import {CheckIcon, CircleIcon, PauseIcon, XIcon} from "@lucide/vue"
 import {Spinner} from "../spinner"
 
-export type StepState = "waiting" | "active" | "done" | "failed"
+export type StepState = "waiting" | "active" | "paused" | "done" | "failed"
 
 export interface StepItem {
   /** Unique within the list. */
@@ -12,6 +12,8 @@ export interface StepItem {
   title: string
   description?: string
   state: StepState
+  /** Links the title, in a new tab, for example to the step's transaction. */
+  href?: string
 }
 
 const props = defineProps<{
@@ -22,6 +24,7 @@ const props = defineProps<{
 const stateLabel: Record<StepState, string> = {
   waiting: "Waiting",
   active: "In progress",
+  paused: "Paused",
   done: "Done",
   failed: "Failed",
 }
@@ -29,6 +32,7 @@ const stateLabel: Record<StepState, string> = {
 const markerClass: Record<StepState, string> = {
   waiting: "border-border text-muted-foreground",
   active: "border-info bg-info/10 text-info",
+  paused: "border-transparent bg-warning/10 text-warning",
   done: "border-transparent bg-success/10 text-success",
   failed: "border-transparent bg-destructive/10 text-destructive",
 }
@@ -53,11 +57,19 @@ const markerClass: Record<StepState, string> = {
         <Spinner v-if="step.state === 'active'" class="size-3.5" />
         <CheckIcon v-else-if="step.state === 'done'" class="size-3.5" />
         <XIcon v-else-if="step.state === 'failed'" class="size-3.5" />
+        <PauseIcon v-else-if="step.state === 'paused'" class="size-3" />
         <CircleIcon v-else class="size-3" />
       </span>
       <div class="min-w-0 flex-1 space-y-1 pt-0.5">
         <div class="flex flex-wrap items-baseline gap-x-2">
-          <span :class="cn('text-sm font-medium', step.state === 'waiting' && 'text-muted-foreground')">{{ step.title }}</span>
+          <a
+            v-if="step.href"
+            :href="step.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-medium text-link hover:underline"
+          >{{ step.title }}</a>
+          <span v-else :class="cn('text-sm font-medium', step.state === 'waiting' && 'text-muted-foreground')">{{ step.title }}</span>
           <span class="text-ledger text-muted-foreground">{{ stateLabel[step.state] }}</span>
         </div>
         <p v-if="step.description" class="text-sm text-muted-foreground">{{ step.description }}</p>

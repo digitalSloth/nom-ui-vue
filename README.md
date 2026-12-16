@@ -115,6 +115,20 @@ import { Address, Amount, TxStatus, TxDirection, TokenIcon } from 'nom-ui-vue'
 See [`docs/brand-guidelines.md`](docs/brand-guidelines.md) for the full prop reference and
 when to use each.
 
+### Variants and options
+
+- `FieldError`: `message` takes one error string, such as a form library's `errors.email`, and wins over `errors` when it is not empty.
+- `Alert`: `variant="warning"` for a caution note, and `size="sm"` for tighter padding, such as inside a dialog.
+- `TabsList` and `TabsTrigger`: `size="compact"` on the underline variant packs label-width tabs from the start. `TabsCount` sets a figure after a tab's label.
+- `Sparkline`: `:area="false"` draws the line with no fill, and `dot` marks the last point with a 5px dot.
+- `TooltipContent`: `variant="popover"` draws the bordered popover surface, and `:arrow="false"` drops the arrow.
+- `StatTile`: the `hint` slot takes markup under the value; the `hint` prop is its plain-text fallback.
+- `SplitBar`: `dim: true` on a part fades it to 35%, such as for the parts a filter leaves out.
+- `Stepper`: a step takes `state: 'paused'`, and `href` links its title in a new tab.
+- `nom-ui-vue/charts`: `escapeHtml` escapes text for tooltip HTML an app builds for its own unovis charts.
+- `Toggle` and `ToggleGroup`: `variant="choice"` for picking one of a few presets. Give the group a grid class for equal-width options.
+- `CardHeader`: `variant="bar"` is a one-row heading over a rule, with the title on the left and one control or figure on the right. `CardTitle` takes `as` for its heading level (default `h3`).
+
 ### Exports
 
 | Subpath | Contents |

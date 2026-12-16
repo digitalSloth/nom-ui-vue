@@ -22,6 +22,8 @@ export type MeterVariants = VariantProps<typeof meterVariants>
 export interface SplitBarPart {
   value: number
   color?: string
+  /** Fades the part to 35% opacity, for example to show what a filter leaves out. */
+  dim?: boolean
 }
 
 /** One row per index value, for example { day: "2026-10-01", blocks: 5321 }. */

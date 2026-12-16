@@ -11,6 +11,9 @@ export const toggleVariants = cva(
         default: "bg-transparent",
         outline:
           "border border-input bg-transparent shadow-xs hover:bg-accent hover:text-accent-foreground",
+        // A picked option in a short set of presets, rather than a toolbar toggle.
+        choice:
+          "border border-input bg-transparent hover:bg-accent hover:text-foreground data-[state=on]:border-primary data-[state=on]:bg-primary/15 data-[state=on]:text-foreground",
       },
       size: {
         default: "h-9 px-2 min-w-9",

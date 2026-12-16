@@ -5,10 +5,15 @@ import {cn} from '../../lib/utils'
 
 const props = defineProps<{
   class?: HTMLAttributes["class"]
+  /** One error message. Takes precedence over `errors` when not empty. */
+  message?: string
   errors?: Array<{ message?: string } | undefined>
 }>()
 
 const content = computed(() => {
+  if (props.message)
+    return props.message
+
   if (!props.errors || props.errors.length === 0)
     return null
 

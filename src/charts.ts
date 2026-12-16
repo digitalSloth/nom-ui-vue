@@ -6,3 +6,5 @@ export { default as AreaChart } from './components/chart/AreaChart.vue'
 export { default as BarChart } from './components/chart/BarChart.vue'
 export { default as DonutChart } from './components/chart/DonutChart.vue'
 export type { ChartRow, ChartSeries } from './components/chart'
+// For an app that builds its own unovis tooltip HTML.
+export { escapeHtml } from './components/chart/utils'

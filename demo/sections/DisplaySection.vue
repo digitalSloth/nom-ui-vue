@@ -20,6 +20,7 @@ import {
   TabsList,
   TabsTrigger,
   TabsContent,
+  TabsCount,
   Accordion,
   AccordionItem,
   AccordionTrigger,
@@ -86,6 +87,18 @@ const txns = [
           <Button variant="ghost">Cancel</Button>
           <Button>Deploy</Button>
         </CardFooter>
+      </Card>
+    </Example>
+
+    <Example label="Card: bar header">
+      <Card class="w-full max-w-sm">
+        <CardHeader variant="bar">
+          <CardTitle as="h2">Supply</CardTitle>
+          <span class="text-sm text-muted-foreground">Updated each momentum</span>
+        </CardHeader>
+        <CardContent class="pt-4">
+          <p class="text-sm text-muted-foreground">One row of heading over a rule, with room for a control or figure on the right.</p>
+        </CardContent>
       </Card>
     </Example>
 
@@ -209,6 +222,23 @@ const txns = [
       </Tabs>
     </Example>
 
+    <Example label="Tabs: underline, compact size with counts">
+      <Tabs default-value="blocks" class="w-full max-w-md">
+        <TabsList variant="underline" size="compact">
+          <TabsTrigger variant="underline" size="compact" value="blocks">
+            Blocks <TabsCount>1,204</TabsCount>
+          </TabsTrigger>
+          <TabsTrigger variant="underline" size="compact" value="tokens">
+            Tokens <TabsCount>12</TabsCount>
+          </TabsTrigger>
+          <TabsTrigger variant="underline" size="compact" value="stakes">Stakes</TabsTrigger>
+        </TabsList>
+        <TabsContent value="blocks" class="pt-3 text-sm text-muted-foreground">Account blocks.</TabsContent>
+        <TabsContent value="tokens" class="pt-3 text-sm text-muted-foreground">Token balances.</TabsContent>
+        <TabsContent value="stakes" class="pt-3 text-sm text-muted-foreground">Active stakes.</TabsContent>
+      </Tabs>
+    </Example>
+
     <Example label="Accordion">
       <Accordion type="single" collapsible class="w-full max-w-md">
         <AccordionItem value="item-1">
@@ -263,6 +293,14 @@ const txns = [
         <StatTile label="Network" value="Zeno L2" hint="Mainnet" />
         <StatTile label="Status">
           <span class="text-success">Healthy</span>
+        </StatTile>
+      </div>
+    </Example>
+
+    <Example label="StatTile: hint slot">
+      <div class="grid w-full max-w-2xl grid-cols-2 gap-4 sm:grid-cols-3">
+        <StatTile label="Momentum height" :value="9876543">
+          <template #hint>Every <span class="text-foreground">10 s</span></template>
         </StatTile>
       </div>
     </Example>

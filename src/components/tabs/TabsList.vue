@@ -8,13 +8,16 @@ import {cn} from '../../lib/utils'
 import {useScrollFade} from '../../composables/useScrollFade'
 
 type TabsListVariant = 'default' | 'underline'
+// `compact` applies to the underline variant only: tabs sized to their
+// labels and packed from the start, in place of equal-width tabs.
+type TabsListSize = 'default' | 'compact'
 
 const props = withDefaults(
-  defineProps<TabsListProps & { class?: HTMLAttributes['class']; variant?: TabsListVariant }>(),
-  { variant: 'default' }
+  defineProps<TabsListProps & { class?: HTMLAttributes['class']; variant?: TabsListVariant; size?: TabsListSize }>(),
+  { variant: 'default', size: 'default' }
 )
 
-const delegatedProps = reactiveOmit(props, 'class', 'variant')
+const delegatedProps = reactiveOmit(props, 'class', 'variant', 'size')
 
 const tabsListRef = ref<HTMLElement>()
 const tabsContext = injectTabsRootContext()
@@ -118,6 +121,7 @@ onUnmounted(() => {
           variant === 'underline'
             ? 'flex w-full items-stretch justify-stretch shadow-[inset_0_-1px_0_var(--border)] text-muted-foreground overflow-x-auto overflow-y-hidden touch-pan-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden'
             : 'inline-flex items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground relative',
+          variant === 'underline' && size === 'compact' && 'justify-start gap-5',
           props.class
         )
       "
